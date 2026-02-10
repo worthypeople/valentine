@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tinatangi! 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            width: 420px;
+            min-height: 560px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #ff4d6d;
+            font-size: 2.2rem;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #ddd;
+            color: #333;
+            position: absolute;
+            top: 410px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .pixel-heart {
+            width: 200px;
+            image-rendering: pixelated;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            color: #ff4d6d;
+            display: none;
+        }
+
+        /* NEXT SECTION */
+        .next {
+            display: none;
+            margin-top: 15px;
+            pointer-events: none;
+        }
+
+        .next img {
+            width: 120px;
+            image-rendering: pixelated;
+            cursor: pointer;
+            pointer-events: auto;
+        }
+
+        .arrow {
+            font-size: 1.1rem;
+            color: #ff4d6d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1 id="title">Hello Tangi can you be my Valentine? 💕</h1>
+
+        <img src="pix-heart.gif" alt="Pixel Heart" class="pixel-heart" />
+
+        <div class="buttons">
+            <button id="yes">Yes 💖</button>
+            <button id="no">No 🙈</button>
+        </div>
+
+        <div class="message" id="message">
+            Syempre yes, kay dili man ka maka no 🤣
+        </div>
+
+        <div class="next" id="next">
+            <img src="pix-email.gif" alt="Next Page" id="nextGif" />
+            <div class="arrow">⬆ Click me</div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no');
+        const yesBtn = document.getElementById('yes');
+        const message = document.getElementById('message');
+        const next = document.getElementById('next');
+        const nextGif = document.getElementById('nextGif');
+        const card = document.querySelector('.card');
+        const title = document.getElementById('title');
+
+        noBtn.addEventListener('mouseover', () => {
+            const padding = 30;
+            const maxX = card.clientWidth - noBtn.offsetWidth - padding;
+            const maxY = card.clientHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.random() * maxX + padding / 2;
+            const randomY = Math.random() * maxY + padding / 2;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            title.textContent = "Yay! 💖 Thank you for being my Valentine's my Tangi";
+            message.style.display = 'block';
+            next.style.display = 'block';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+        });
+
+        nextGif.addEventListener('click', () => {
+            window.location.href = 'message.html';
+        });
+    </script>
+</body>
+
+</html>

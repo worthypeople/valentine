@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle, #ffd6e0, #ff9a9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    .flower {
+      width: 200px;
+      image-rendering: pixelated;
+      margin-bottom: 25px;
+    }
+
+    .letter {
+      background: white;
+      border-radius: 25px;
+      padding: 30px 35px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      color: #ff4d6d;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .letter h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+
+    /* FIREWORKS */
+    .firework {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: explode 1.4s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes explode {
+      from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <img src="flower.gif" alt="Flower" class="flower" />
+
+    <div class="letter">
+      <h2>My Tangi 💕</h2>
+
+      <p>
+        Hello my Tangi, I wish you all the best in life.
+        Thank you for existing. I appreciate you a lot.
+      </p>
+
+      <p>
+        May you find God in every choices you make in your life,
+        in every battle that you fought alone, every quiet prayer,
+        every sacrifices that you do, and as you move forward in life,
+        and follow his will, just know that I will be there for you. 
+      </p>
+
+      <p>
+        Tangi I love you. 💖
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function randomColor() {
+      const colors = [
+        '#ff4d6d',
+        '#ffd166',
+        '#90dbf4',
+        '#cdb4db',
+        '#b5ead7',
+        '#ffafcc',
+        '#ffc8dd'
+      ];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function launchFirework() {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+
+      for (let i = 0; i < 25; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'firework';
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 200;
+
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        spark.style.backgroundColor = randomColor();
+
+        spark.style.setProperty('--x', `${Math.cos(angle) * distance}px`);
+        spark.style.setProperty('--y', `${Math.sin(angle) * distance}px`);
+
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1400);
+      }
+    }
+
+    setInterval(launchFirework, 600);
+  </script>
+</body>
+</html>
